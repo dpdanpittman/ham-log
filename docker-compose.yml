@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  hamlog:
+    build: .
+    container_name: hamlog
+    restart: unless-stopped
+    ports:
+      - "3105:3105"
+    volumes:
+      - hamlog-data:/app/server/data
+    environment:
+      - NODE_ENV=production
+      - JWT_SECRET=${JWT_SECRET:-change-this-secret-in-production}
+
+volumes:
+  hamlog-data:
