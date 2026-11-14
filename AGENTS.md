@@ -33,7 +33,7 @@ Syntax check for a server file: `node --check server/src/index.js`.
 
 There is no test suite, no linter and no type checker. Say so when you report a change, and describe what you checked by hand.
 
-Environment (see `server/.env.example`):
+Environment (`server/.env.example` lists only `PORT` and `N2YO_API_KEY`; the rest are read in `server/src`):
 
 - `JWT_SECRET` is **required**: at least 32 characters and not a known default, or the server exits on boot. The README calls it optional; it is not.
 - `PORT` (default 3105), `DB_PATH`, `NODE_ENV`, `N2YO_API_KEY` (optional, for ISS pass predictions).
