@@ -83,6 +83,15 @@ const proxyLimiter = rateLimit({
   legacyHeaders: false,
 });
 
+// Everything else gets a generous per-IP limit, far above normal use.
+const generalLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 600,
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+app.use(generalLimiter);
+
 // API Routes
 app.use("/api/auth", authLimiter, authRoutes);
 app.use("/api/qso", qsoRoutes);

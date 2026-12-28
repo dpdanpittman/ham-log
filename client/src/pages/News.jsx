@@ -135,14 +135,7 @@ function NewsItem({ item }) {
   // Clean up description (remove HTML tags)
   const cleanDescription = (html) => {
     if (!html) return '';
-    return html
-      .replace(/<[^>]*>/g, '') // Remove HTML tags
-      .replace(/&nbsp;/g, ' ')
-      .replace(/&amp;/g, '&')
-      .replace(/&lt;/g, '<')
-      .replace(/&gt;/g, '>')
-      .replace(/&quot;/g, '"')
-      .trim();
+    return new DOMParser().parseFromString(html, 'text/html').body.textContent.trim();
   };
 
   const description = cleanDescription(item.description);
